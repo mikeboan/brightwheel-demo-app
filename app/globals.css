@@ -1,0 +1,341 @@
+@import "tailwindcss";
+
+/* ============================================================
+   Brightwheel — design tokens (Tailwind v4 @theme)
+   Single source of truth: each token also auto-emits a
+   :root CSS variable of the same name (e.g. --color-blue),
+   so component styles below can consume them via var().
+   ============================================================ */
+@theme {
+  /* --- Brand palette --- */
+  --color-blue: #5463d6;
+  --color-blue-light: #6d78d6;
+  --color-blue-dark: #4857b7;
+  --color-blue-muted: #a6aeea;
+
+  --color-red: #ff593d;
+  --color-red-dark: #e63d20;
+
+  --color-pink: #fd646e;
+  --color-pink-dark: #fc3b3f;
+
+  --color-teal: #29b9bb;
+  --color-teal-light: #28b7bb;
+  --color-teal-dark: #1f9092;
+
+  --color-amber: #fca32b;
+  --color-amber-dark: #fba32a;
+
+  /* --- Neutrals (override v4 defaults for these keys) --- */
+  --color-gray-50: #f9f9f9;
+  --color-gray-100: #f5f5f5;
+  --color-gray-200: #e8e8e8;
+  --color-gray-300: #d5d5d5;
+  --color-gray-400: #adadad;
+  --color-gray-500: #a3a3a3;
+  --color-gray-600: #777777;
+  --color-gray-700: #656565;
+  --color-gray-800: #333333;
+  --color-gray-900: #222222;
+
+  /* --- Type families --- */
+  --font-sans: "Avenir Next", "Helvetica Neue", sans-serif;
+  --font-system: -apple-system, BlinkMacSystemFont, Roboto, "Segoe UI",
+    Oxygen, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+  --font-mono: Menlo, Monaco, Consolas, "Courier New", monospace;
+
+  /* --- Type scale (size + line-height) --- */
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --text-lg: 18px;
+  --text-lg--line-height: 24px;
+  --text-xl: 20px;
+  --text-xl--line-height: 28px;
+  --text-2xl: 24px;
+  --text-2xl--line-height: 32px;
+  --text-3xl: 28px;
+  --text-3xl--line-height: 32px;
+  --text-4xl: 40px;
+  --text-4xl--line-height: 48px;
+
+  /* --- Radii (--radius is the bare `rounded` default) --- */
+  --radius-sm: 3px;
+  --radius: 4px;
+  --radius-lg: 6px;
+
+  /* --- Shadows --- */
+  --shadow-card: 0 1px 5px #d5d5d5;
+  --shadow-sm: 0 1px 1px rgba(0, 0, 0, 0.05);
+
+  /* --- Letter spacing --- */
+  --tracking-button: 0.5px;
+  --tracking-caps: 0.02em;
+}
+
+/* `duration-fast` has no v4 theme namespace — expose as a utility. */
+@utility duration-fast {
+  transition-duration: 100ms;
+}
+
+/* Semantic aliases (not utilities — consumed by component styles).
+   Defined in terms of the palette above so there are no stray hex values. */
+:root {
+  --color-text: var(--color-gray-700);
+  --color-text-dark: var(--color-gray-800);
+  --color-border: var(--color-gray-300);
+  --color-bg: #ffffff;
+  --color-bg-subtle: var(--color-gray-100);
+}
+
+/* ============================================================
+   Font loading + base resets matching the app's design system
+   ============================================================ */
+
+/* --- Avenir Next (self-hosted on Brightwheel's CDN) --- */
+@font-face {
+  font-family: "Avenir Next";
+  font-weight: 100;
+  font-display: swap;
+  src: local("AvenirNext-UltraLight"),
+    url("https://cdn.mybrightwheel.com/static/1e2bdd26bf47c1dae41b.woff2") format("woff2"),
+    url("https://cdn.mybrightwheel.com/static/25b5a965c2a14fe77240.woff") format("woff");
+}
+
+@font-face {
+  font-family: "Avenir Next";
+  font-weight: 200;
+  font-display: swap;
+  src: url("https://cdn.mybrightwheel.com/static/a5e2260a865d102fc1a3.woff2") format("woff2"),
+    url("https://cdn.mybrightwheel.com/static/4ae3e36263219c7781bd.woff") format("woff");
+}
+
+@font-face {
+  font-family: "Avenir Next";
+  font-weight: 300;
+  font-display: swap;
+  src: url("https://cdn.mybrightwheel.com/static/c06dbe63257519c792be.woff2") format("woff2"),
+    url("https://cdn.mybrightwheel.com/static/3308f494fc83956823c2.woff") format("woff");
+}
+
+@font-face {
+  font-family: "Avenir Next";
+  font-weight: 400;
+  font-display: swap;
+  src: local("AvenirNext-Regular"),
+    url("https://cdn.mybrightwheel.com/static/4684e1f959adbebff7ce.woff2") format("woff2"),
+    url("https://cdn.mybrightwheel.com/static/8fcadb468dbadf44d133.woff") format("woff");
+}
+
+@font-face {
+  font-family: "Avenir Next";
+  font-weight: 500;
+  font-display: swap;
+  src: local("AvenirNext-Medium"),
+    url("https://cdn.mybrightwheel.com/static/d64df36dce387056ae49.woff2") format("woff2"),
+    url("https://cdn.mybrightwheel.com/static/6dd11bea996945cab86c.woff") format("woff");
+}
+
+@font-face {
+  font-family: "Avenir Next";
+  font-weight: 600;
+  font-display: swap;
+  src: local("AvenirNext-DemiBold"),
+    url("https://cdn.mybrightwheel.com/static/8899129966832d82d722.woff2") format("woff2"),
+    url("https://cdn.mybrightwheel.com/static/050fade5aab7f926a7f4.woff") format("woff");
+}
+
+@font-face {
+  font-family: "Avenir Next";
+  font-weight: 700;
+  font-display: swap;
+  src: local("AvenirNext-Bold"),
+    url("https://cdn.mybrightwheel.com/static/17af52e668f26f3467ac.woff2") format("woff2"),
+    url("https://cdn.mybrightwheel.com/static/bfa9d8e679d46a004af4.woff") format("woff");
+}
+
+@font-face {
+  font-family: "Avenir Next";
+  font-weight: 800;
+  font-display: swap;
+  src: local("AvenirNext-Heavy"),
+    url("https://cdn.mybrightwheel.com/static/48cbda12418fb085938e.woff2") format("woff2"),
+    url("https://cdn.mybrightwheel.com/static/764279717895cdce43d8.woff") format("woff");
+}
+
+/* --- Base resets --- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  line-height: 24px;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: "Avenir Next", "Helvetica Neue", sans-serif;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  margin: 0;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: 300;
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+}
+
+h1 {
+  font-size: 40px;
+  line-height: 48px;
+}
+
+h2 {
+  font-size: 28px;
+  line-height: 32px;
+}
+
+h3 {
+  font-size: 24px;
+  line-height: 32px;
+}
+
+h4,
+h5 {
+  font-size: 16px;
+}
+
+h6 {
+  font-size: 14px;
+}
+
+h5 {
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--color-blue);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--color-blue-light);
+  text-decoration: underline;
+}
+
+a:active {
+  color: var(--color-blue-dark);
+}
+
+ul {
+  list-style-type: none;
+  padding-left: 0;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid var(--color-border);
+  margin: 0 0 16px;
+}
+
+img {
+  max-width: 100%;
+}
+
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 24px;
+  background-color: transparent;
+}
+
+/* ============================================================
+   Component styles
+   ============================================================ */
+
+/* --- Card --- */
+.bw-card {
+  background-color: #fff;
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-card);
+  border-radius: var(--radius);
+}
+
+/* --- Buttons --- */
+.bw-btn {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+  letter-spacing: 0.5px;
+  padding: 6px 12px;
+  border-radius: var(--radius);
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-align: center;
+  transition: color 0.1s, background-color 0.1s;
+  text-decoration: none;
+}
+
+.bw-btn-primary {
+  color: #fff;
+  background-color: var(--color-blue);
+}
+
+.bw-btn-primary:hover {
+  background-color: var(--color-blue-dark);
+  color: #fff;
+}
+
+.bw-btn-danger {
+  color: #fff;
+  background-color: var(--color-red);
+}
+
+.bw-btn-danger:hover {
+  background-color: var(--color-red-dark);
+  color: #fff;
+}
+
+.bw-btn-teal {
+  color: #fff;
+  background-color: var(--color-teal);
+}
+
+.bw-btn-teal:hover {
+  background-color: var(--color-teal-dark);
+  color: #fff;
+}
+
+.bw-btn-outline {
+  color: var(--color-blue);
+  background-color: transparent;
+  border-color: var(--color-blue);
+}
+
+.bw-btn-outline:hover {
+  color: #fff;
+  background-color: var(--color-blue);
+}

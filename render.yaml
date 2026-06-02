@@ -1,0 +1,18 @@
+# Render Blueprint — single long-running Node web service.
+# A single instance is required so the in-memory store (knowledge repo,
+# question log, resolved-gap set) persists across requests for the operator
+# loop. The free plan runs one instance; do not scale beyond 1.
+services:
+  - type: web
+    name: brightwheel-front-desk
+    runtime: node
+    plan: free
+    # next start binds 0.0.0.0 and reads the PORT env var that Render sets,
+    # so `npm start` needs no -p flag.
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      # Set the real value in the Render dashboard; never commit it.
+      - key: GEMINI_API_KEY
+        sync: false
