@@ -223,7 +223,7 @@ function Welcome({ onPick }: { onPick: (q: string) => void }) {
     <div className="pt-6">
       <h1 className="text-xl font-semibold text-gray-900">Hi there!</h1>
       <p className="mt-1 text-md text-gray-700">
-        I&apos;m {CENTER.shortName} assistant. Ask me anything from our family handbook — hours,
+        I&apos;m {CENTER.shortName}{" "} assistant. Ask me anything from our family handbook — hours,
         holidays, illness policy, enrollment — and I&apos;ll point you to exactly where it&apos;s
         covered.
       </p>
